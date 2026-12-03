@@ -281,10 +281,10 @@ async function gattConnect(){setConn(false,'Connexion…');
   await ch.startNotifications();ch.addEventListener('characteristicvaluechanged',e=>{const {hr,rr}=parseHR(e.target.value);onData(hr,rr)});
   setConn(true,device.name||'Ceinture connectée')}
 $('bConn').onclick=async()=>{if(device&&device.gatt.connected){device.gatt.disconnect();return}
-  try{device=await navigator.bluetooth.requestDevice({filters:[{services:['heart_rate']}]});
+  try{device=await navigator.bluetooth.requestDevice({filters:[{services:['heart_rate']},...['Polar','HRM','Garmin','Wahoo','TICKR','COROS','Coros','Suunto','Decathlon','Kiprun','Domyos','Movesense','Whoop','Magene','iGPSPORT','Bryton','CooSpo','HW'].map(n=>({namePrefix:n}))],optionalServices:['heart_rate']});
     device.addEventListener('gattserverdisconnected',async()=>{setConn(false,'Ceinture déconnectée');
       if(running){$('tHint').textContent='Signal perdu, reconnexion…';try{await gattConnect();$('tHint').textContent='Reconnectée.'}catch(e){stopRun()}}});
-    await gattConnect()}catch(e){if(e.name!=='NotFoundError')setConn(false,'Échec : '+e.message)}};
+    await gattConnect()}catch(e){if(e.name!=='NotFoundError')setConn(false,e.name==='NotFoundError'?'':(/heart_rate|service/i.test(e.message)?'Cet appareil n\'est pas une ceinture cardio':'Échec : '+e.message))}};
 
 // ---------- démo : RR simulés (arythmie respiratoire + onde LF) ----------
 function simRR(t,post,fat){const s=post==='st'?{b:790,hf:22,lf:42}:{b:1060,hf:68,lf:38};
