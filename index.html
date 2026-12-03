@@ -15,22 +15,29 @@
    TYPE Inter Tight chiffres, Inter texte ; LAYOUT une colonne, mobile d'abord */
 :root{--bg:#0d1117;--panel:#161b22;--line:#262d36;--ink:#e8edf2;--mute:#8b96a3;--acc:#ff5d5d;--su:#6ea8ff;--ok:#4ad19a;--warn:#f5b041;--bad:#ff7a59}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:radial-gradient(900px 420px at 50% -180px,#1f2d3d,transparent 70%) no-repeat,var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:600px;margin:0 auto;padding:20px 16px 60px}
 h1,h2,.num{font-family:"Inter Tight",Inter,sans-serif}
 h1{font-size:28px;line-height:1.1;margin:4px 0 2px;font-weight:800}
 h2{font-size:18px;margin:0 0 12px;font-weight:700}
 h3{font-size:14px;margin:18px 0 8px;color:var(--mute);font-weight:600}
 .sub{color:var(--mute);font-size:14px;margin:0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px}
+.card{background:linear-gradient(180deg,#19212b,#151a21);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:16px;box-shadow:0 10px 30px #0005,inset 0 1px 0 #ffffff08}
+.hero{position:relative;padding:8px 0 4px}.ecg{position:absolute;inset:-6px -16px auto;width:calc(100% + 32px);height:84px;opacity:.5;pointer-events:none}
+.ecg path{fill:none;stroke:url(#eg);stroke-width:2;stroke-dasharray:900;stroke-dashoffset:900;animation:ecg 2.6s ease-out forwards}@keyframes ecg{to{stroke-dashoffset:0}}
+.brand{position:relative;display:flex;gap:14px;align-items:center}.logo{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;color:#fff;background:linear-gradient(135deg,#ff6b6b,#ff8f5a);box-shadow:0 8px 24px #ff5d5d44}
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 4px}@media(min-width:500px){.kp{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.k em{font-style:normal;font-size:12px;font-weight:600;display:block;margin-top:2px}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;color:var(--pc);background:color-mix(in srgb,var(--pc) 16%,transparent)}
+.hist tbody tr:hover{background:#ffffff05}
 button{font:600 16px Inter,sans-serif;border:0;border-radius:12px;min-height:48px;padding:0 18px;cursor:pointer;color:var(--ink);background:#222a34}
 button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-button.main{background:var(--acc);color:#1a0505;width:100%;font-size:17px}
+button.main{background:linear-gradient(135deg,#ff6b6b,#ff8a5c);color:#1a0505;width:100%;font-size:17px;box-shadow:0 8px 22px #ff5d5d33;transition:transform .15s}button.main:not(:disabled):active{transform:scale(.98)}
 button:disabled{opacity:.4;cursor:default}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>button{flex:1}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;background:#0f141a;border-radius:12px;padding:4px;margin-bottom:14px}
 .seg button{min-height:42px;background:transparent;color:var(--mute);font-size:15px;padding:0 6px}
-.seg button.on{background:#2a333e;color:var(--ink)}
+.seg button.on{background:linear-gradient(#2e3946,#27303b);color:var(--ink);box-shadow:inset 0 1px 0 #ffffff12,0 2px 8px #0006}
 .lab{font-size:13px;color:var(--mute);margin:0 0 6px}
 .fig{position:relative;height:130px;margin-top:8px}.fig canvas{position:absolute;inset:0;width:100%;height:100%}
 .note{font-size:13px;color:var(--warn);margin:10px 0 0}
@@ -39,8 +46,12 @@ button:disabled{opacity:.4;cursor:default}
 </head>
 <body>
 <div class="wrap">
-  <h1>HRV du matin</h1>
-  <p class="sub">Test couché-debout et analyse spectrale, méthode Schmitt (inCORPUS)</p>
+  <header class="hero">
+    <svg class="ecg" viewBox="0 0 600 84" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="eg" x1="0" x2="1"><stop offset="0" stop-color="#6ea8ff" stop-opacity="0"/><stop offset=".5" stop-color="#ff5d5d"/><stop offset="1" stop-color="#ff5d5d" stop-opacity="0"/></linearGradient></defs>
+      <path d="M0 52H150l8-5 8 5h26l6 9 9-50 10 62 7-21h36l12-7 12 7H340l8-5 8 5h26l6 9 9-50 10 62 7-21h36l12-7 12 7H600"/></svg>
+    <div class="brand"><span class="logo">♥</span><div><h1>HRV du matin</h1>
+    <p class="sub">Test couché-debout et analyse spectrale, méthode Schmitt (inCORPUS)</p></div></div>
+  </header>
 
   <style>
   .status{display:flex;align-items:center;gap:10px;margin-bottom:14px}
@@ -86,7 +97,7 @@ button:disabled{opacity:.4;cursor:default}
 
   <style>
   .ringbox{position:relative;width:min(240px,70vw);aspect-ratio:1;margin:6px auto 10px}
-  .ringbox svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .ringbox svg{width:100%;height:100%;transform:rotate(-90deg);filter:drop-shadow(0 0 12px #ff5d5d38)}
   .ringtxt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
   .ringtxt .t{font:800 48px/1 "Inter Tight";letter-spacing:-.02em}
   .ringtxt .ph{font-size:15px;color:var(--mute);margin-top:6px;font-weight:600}
@@ -107,8 +118,8 @@ button:disabled{opacity:.4;cursor:default}
   </section>
 
   <style>
-  .verdict{border-radius:14px;padding:14px 16px;margin-bottom:6px}
-  .verdict b{display:block;font:800 22px/1.2 "Inter Tight";margin-bottom:4px}
+  .verdict{border-radius:16px;padding:16px 18px;margin-bottom:6px;border:1px solid #ffffff0d}
+  .verdict b{display:block;font:800 26px/1.15 "Inter Tight";margin-bottom:6px;letter-spacing:-.01em}
   .verdict p{margin:0;font-size:14px}
   .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
   .big .v{font:800 64px/1 "Inter Tight";letter-spacing:-.03em}
@@ -139,6 +150,7 @@ button:disabled{opacity:.4;cursor:default}
     <h2 id="rTitle">Résultat</h2>
     <div id="rOrtho">
       <div class="verdict" id="vBox"><b id="vTitle"></b><p id="vTxt"></p></div>
+      <div class="kp" id="kpis"></div>
       <style>
       .interp{list-style:none;padding:0;margin:0}
       .interp li{position:relative;padding:10px 0 10px 18px;border-bottom:1px solid var(--line);font-size:15px}
@@ -381,6 +393,9 @@ function interpret(e,ref,v){const L=[],add=(c,t,sm)=>L.push(`<li style="--c:${c}
   if(v&&v.type==='ok'&&e.ressenti==='fatigue')add(B,'<b>Tu te sens fatigué mais le test est normal.</b>','Fatigue plutôt musculaire ou mentale que végétative ? Reste à l\'écoute, surtout pour les séances intenses.');
   return L.join('')}
 
+function kpis(e,ref){return[['su','hr','FC couché',' bpm'],['su','hf','HF couché',' ms²'],['st','hr','FC debout',' bpm'],['st','lf','LF debout',' ms²']].map(([p,k,l,u])=>{
+  let d='';if(ref.n>=3&&ref[p][k]){const ra=e[p][k]/ref[p][k],f=flag(k,ra),c=f?(f<0?'#ff7a59':'#f5b041'):'#4ad19a';d=`<em style="color:${c}">${pct((ra-1)*100)} vs réf.</em>`}
+  return`<div class="k"><b>${n0(e[p][k])}<small style="font-size:12px;color:var(--mute);font-weight:500">${u}</small></b><span>${l}</span>${d}</div>`}).join('')}
 const TIPS={
   'Type 1':['Profil de fatigue globale',['Allège la journée : endurance fondamentale courte ou repos, pas d\'intensité.','Soigne sommeil, alimentation et hydratation.','Refais le test demain. Si le profil dure 3 jours ou plus, allège la semaine et parles-en à ton entraîneur.']],
   'Type 2':['Profil « déséquilibre au repos »',['Cherche les stress hors entraînement : sommeil, examens, déplacements, chaleur.','Évite les séances très intenses aujourd\'hui, garde du volume léger.','Refais le test demain.']],
@@ -399,7 +414,7 @@ function drawTrend(){const h=store.get('hrv-hist',[]).filter(x=>x.mode==='ortho'
     let lo=Math.min(...vals),hi=Math.max(...vals);const pad=(hi-lo||1)*.2;lo-=pad;hi+=pad;
     const x=i=>14+(W-28)*i/Math.max(1,h.length-1),y=v=>H-10-(H-20)*(v-lo)/(hi-lo);
     if(refv){c.strokeStyle='#8b96a3';c.setLineDash([4,4]);c.beginPath();c.moveTo(0,y(refv));c.lineTo(W,y(refv));c.stroke();c.setLineDash([])}
-    c.strokeStyle='#3a4450';c.lineWidth=1.5;c.beginPath();h.forEach((d,i)=>i?c.lineTo(x(i),y(get(d))):c.moveTo(x(i),y(get(d))));c.stroke();
+    const gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#6ea8ff40');gr.addColorStop(1,'#6ea8ff00');c.fillStyle=gr;c.beginPath();h.forEach((d,i)=>i?c.lineTo(x(i),y(get(d))):c.moveTo(x(i),y(get(d))));c.lineTo(x(h.length-1),H);c.lineTo(x(0),H);c.fill();c.strokeStyle='#6ea8ff';c.lineWidth=2;c.beginPath();h.forEach((d,i)=>i?c.lineTo(x(i),y(get(d))):c.moveTo(x(i),y(get(d))));c.stroke();
     h.forEach((d,i)=>{c.fillStyle=col(d);c.beginPath();c.arc(x(i),y(get(d)),4,0,7);c.fill()})};
   one($('trHF'),d=>Math.log(d.su.hf),ref.n>=3?Math.log(ref.su.hf):null);one($('trHR'),d=>d.su.hr,ref.n>=3?ref.su.hr:null)}
 
@@ -466,9 +481,9 @@ const n0=v=>v==null?'–':Math.round(v).toLocaleString('fr-FR');
 function showResult(e,full){$('cRun').hidden=true;$('cRes').hidden=false;const o=e.mode==='ortho';
   $('rOrtho').hidden=!o;$('rQuick').hidden=o;
   $('rTitle').textContent=(o?'Test couché-debout':'Mesure '+e.pos.toLowerCase())+' · '+e.heure;
-  if(o){if(!e.su||!e.st){$('vTitle').textContent='Test inexploitable';$('vTxt').textContent='Pas assez de battements valides dans une des deux positions. Vérifie la ceinture et refais le test.';$('vBox').style.background='#f5b04122';$('cmpBox').innerHTML='';$('valTbl').innerHTML='';$('interp').innerHTML='';$('tips').hidden=true}
+  if(o){if(!e.su||!e.st){$('vTitle').textContent='Test inexploitable';$('vTxt').textContent='Pas assez de battements valides dans une des deux positions. Vérifie la ceinture et refais le test.';$('vBox').style.background='#f5b04122';$('cmpBox').innerHTML='';$('valTbl').innerHTML='';$('interp').innerHTML='';$('kpis').innerHTML='';$('tips').hidden=true}
     else{const ref=reference(e.id),v=classify(e,ref);$('vTitle').textContent=v.title;$('vTxt').textContent=v.txt;
-      $('vBox').style.background=v.col+'22';$('vTitle').style.color=v.col;$('interp').innerHTML=interpret(e,ref,v);$('tips').innerHTML=tipsHTML(v);$('tips').hidden=false;
+      $('vBox').style.background=v.col+'22';$('vTitle').style.color=v.col;$('interp').innerHTML=interpret(e,ref,v);$('kpis').innerHTML=kpis(e,ref);$('tips').innerHTML=tipsHTML(v);$('tips').hidden=false;
       $('cmpBox').innerHTML=ref.n>=3?['su','st'].map(p=>`<h3 style="margin-top:10px">${p==='su'?'Couché':'Debout'}</h3><div class="cmp">`+KEYS.filter(k=>k[0]===p).map(([,k,lab])=>{
         const ratio=e[p][k]/ref[p][k],pc=(ratio-1)*100,f=flag(k,ratio),lim=k==='hr'?25:150,w=Math.min(50,Math.abs(pc)/lim*50);
         const z=k==='hr'?[7/lim*50,7/lim*50]:[40/lim*50,70/lim*50];
@@ -500,7 +515,7 @@ function renderHist(){const h=store.get('hrv-hist',[]),ref=reference(-1);request
   if(!h.length){$('hist').innerHTML='<p class="empty">Aucune mesure pour l\'instant.</p>';return}
   $('hist').innerHTML='<table class="hist"><thead><tr><th>Date</th><th>FC</th><th>HF / RMSSD</th><th>Bilan</th><th>Ressenti</th><th></th></tr></thead><tbody>'+
     h.map((r,i)=>{const o=r.mode==='ortho',m=o?r.su:r.r;
-      return`<tr><td>${esc(r.date.slice(8)+'/'+r.date.slice(5,7))}${r.demo?' <span style="color:var(--mute)">démo</span>':''}</td><td>${m?Math.round(m.hr):'–'}</td><td>${m?(o?n0(m.hf)+' ms²':Math.round(m.rmssd)+' ms'):'–'}</td><td>${o?esc(VER[r.verdict]||r.verdict||'–'):esc(r.pos||'')}</td><td><button class="${r.ressenti?'f':''}" data-feel="${i}">${esc(FEEL[r.ressenti]||'Noter')}</button></td><td><button data-del="${i}" aria-label="Supprimer">✕</button></td></tr>`}).join('')+'</tbody></table>'}
+      return`<tr><td>${esc(r.date.slice(8)+'/'+r.date.slice(5,7))}${r.demo?' <span style="color:var(--mute)">démo</span>':''}</td><td>${m?Math.round(m.hr):'–'}</td><td>${m?(o?n0(m.hf)+' ms²':Math.round(m.rmssd)+' ms'):'–'}</td><td>${o?`<span class="pill" style="--pc:${r.verdict==='ok'?'#4ad19a':/^Type/.test(r.verdict||'')?'#ff7a59':r.verdict==='atyp'?'#f5b041':'#8b96a3'}">${esc(VER[r.verdict]||r.verdict||'–')}</span>`:esc(r.pos||'')}</td><td><button class="${r.ressenti?'f':''}" data-feel="${i}">${esc(FEEL[r.ressenti]||'Noter')}</button></td><td><button data-del="${i}" aria-label="Supprimer">✕</button></td></tr>`}).join('')+'</tbody></table>'}
 $('hist').addEventListener('click',ev=>{const h=store.get('hrv-hist',[]),d=ev.target.closest('[data-del]'),f=ev.target.closest('[data-feel]');
   if(d){h.splice(+d.dataset.del,1);store.set('hrv-hist',h);renderHist()}
   if(f){const e=h[+f.dataset.feel],cyc=['forme','fatigue','?'];e.ressenti=cyc[(cyc.indexOf(e.ressenti)+1)%3];store.set('hrv-hist',h);renderHist();
